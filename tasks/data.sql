@@ -1,0 +1,1 @@
+-- Sin datos iniciales. Las tareas las crean los usuarios desde la UI.

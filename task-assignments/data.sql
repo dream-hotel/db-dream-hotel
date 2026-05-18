@@ -1,0 +1,1 @@
+-- Sin datos iniciales. Las asignaciones se crean junto con las tareas.

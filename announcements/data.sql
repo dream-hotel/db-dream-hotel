@@ -1,0 +1,1 @@
+-- Sin datos iniciales. Los anuncios los crea el administrador desde la UI.

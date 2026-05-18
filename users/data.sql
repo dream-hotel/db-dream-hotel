@@ -1,0 +1,7 @@
+-- Sin datos iniciales.
+-- El usuario root se crea vía seed script:
+--   npm run seed  →  src/database/seeds/seed.ts
+--
+-- Credenciales configuradas en .env:
+--   SEED_ROOT_EMAIL    (default: root@gmail.com)
+--   SEED_ROOT_PASSWORD (default: root1234)

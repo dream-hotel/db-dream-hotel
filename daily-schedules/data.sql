@@ -1,0 +1,1 @@
+-- Sin datos iniciales. Los bloques los crea el administrador desde la UI de horarios.

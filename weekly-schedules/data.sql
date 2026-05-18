@@ -1,0 +1,1 @@
+-- Sin datos iniciales. Los horarios los crea el administrador desde la UI.

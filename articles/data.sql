@@ -1,0 +1,1 @@
+-- Sin datos iniciales. Los artículos los crea el administrador desde la UI.

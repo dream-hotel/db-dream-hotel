@@ -1,0 +1,1 @@
+-- Sin datos iniciales. Las categorías las crea el administrador desde la UI.
