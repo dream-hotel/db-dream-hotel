@@ -1,0 +1,1 @@
+-- Sin datos iniciales. El contenido se crea junto con cada artículo.

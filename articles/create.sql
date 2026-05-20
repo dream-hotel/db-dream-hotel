@@ -7,30 +7,31 @@
 --   Artículos de conocimiento operativo del hotel. Forman la Wiki
 --   institucional: protocolos, manuales, procedimientos y guías.
 --   Organizados jerárquicamente mediante article_categories.
+--   El contenido del artículo vive en article_contents (separación
+--   de metadatos y cuerpo). El control de acceso por rol se define
+--   en article_roles.
 --
 -- CAMPOS:
 --   - user_id:     usuario que creó el artículo
---   - category_id: carpeta/categoría en el árbol de la Wiki
+--   - category_id: carpeta/categoría en el árbol de la Wiki (nullable)
 --   - title:       título del artículo
---   - content:     contenido en texto enriquecido (HTML o JSON según editor)
---   - status:      'draft' = borrador (no visible para recepcionistas)
---                  'published' = publicado y visible según is_public
---   - is_public:   TRUE = visible para todos los roles
---                  FALSE = confidencial, solo visible para administradores
+--   - status:      'draft' = borrador, solo visible para admins
+--                  'published' = publicado, visible según article_roles
 --
 -- REGLAS DE NEGOCIO:
---   - RN-12: Los artículos con is_public=FALSE no aparecen en listados
---            ni búsquedas para usuarios con rol receptionist.
---   - RN-13: Un artículo en status='draft' no es visible para recepcionistas
---            independientemente de is_public.
---   - RN-14: Solo el administrador puede publicar artículos (status → published).
---   - RN-15: La búsqueda full-text opera sobre title y content. Se implementa
---            con índice GIN en PostgreSQL.
+--   - RN-12: La visibilidad por rol se define en article_roles.
+--            Un artículo sin registros en article_roles no es visible
+--            para nadie excepto el admin.
+--   - RN-13: status='draft' implica no visible para recepcionistas.
+--   - RN-14: Solo el administrador puede publicar artículos.
+--   - RN-15: Búsqueda full-text sobre title y article_contents.content_markdown.
 --
 -- RELACIONES:
 --   ← users.user_id
 --   ← article_categories.category_id  (nullable)
---   → announcements.article_id         (anuncios sobre este artículo)
+--   → article_contents.article_id     (contenido del artículo)
+--   → article_roles.article_id        (roles que pueden verlo)
+--   → announcements.article_id        (anuncios sobre este artículo)
 -- ============================================================
 
 CREATE TABLE articles (
@@ -38,10 +39,8 @@ CREATE TABLE articles (
     user_id      INT           NOT NULL,
     category_id  INT,
     title        VARCHAR(150)  NOT NULL,
-    content      TEXT,
     status       VARCHAR(20)   NOT NULL DEFAULT 'draft'
                      CHECK (status IN ('draft', 'published')),
-    is_public    BOOLEAN       NOT NULL DEFAULT TRUE,
     deleted_at   TIMESTAMP,
     updated_at   TIMESTAMP,
     created_at   TIMESTAMP     NOT NULL DEFAULT NOW(),

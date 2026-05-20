@@ -1,0 +1,1 @@
+-- Sin datos iniciales. Los roles se asignan al crear/publicar cada artículo.
