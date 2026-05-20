@@ -34,3 +34,8 @@ END $$;
 \i announcements/init.sql
 \i task-assignments/init.sql
 \i files/init.sql
+
+\i article-contents/init.sql
+\i article-roles/init.sql
+
+\i task-activity-logs/init.sql

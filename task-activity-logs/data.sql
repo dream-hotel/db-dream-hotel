@@ -1,0 +1,1 @@
+-- Sin datos iniciales. Los logs se generan automáticamente por el sistema.
